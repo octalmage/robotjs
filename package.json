@@ -56,7 +56,7 @@
   },
   "devDependencies": {
     "jasmine": "^2.99.0",
-    "node-gyp": "^12.2.0",
+    "node-gyp": "^13.2.0",
     "prebuildify": "^6.0.1",
     "targetpractice": "github:octalmage/targetpractice#413a2dfbd7898ce8c53dce5fb9b0fbbf68f37f32"
   }
