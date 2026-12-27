@@ -109,6 +109,12 @@ Read the [Wiki](https://github.com/octalmage/robotjs/wiki) for more information!
 
 The RobotJS API is hosted at <https://robotjs.dev/docs/syntax>.
 
+### Checking key names
+
+Use `robot.canUseKey(key)` to check whether RobotJS recognizes a key for
+`keyTap` or `keyToggle` on this platform without sending a keystroke.
+For example, `robot.canUseKey("enter")` returns `true`.
+
 ### macOS permissions
 
 `getAccessibilityPermission()` and `getScreenCapturePermission()` report the

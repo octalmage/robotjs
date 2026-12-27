@@ -78,6 +78,7 @@ export interface ImageModule {
 }
 
 export function setKeyboardDelay(ms: number) : void
+export function canUseKey(key: string) : boolean
 export function keyTap(key: string, modifier?: string | string[]) : void
 export function keyToggle(key: string, down: string, modifier?: string | string[]) : void
 export function unicodeTap(value: number) : void

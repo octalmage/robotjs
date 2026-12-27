@@ -516,6 +516,27 @@ int GetFlagsFromValue(Napi::Value value, MMKeyFlags* flags) {
 	return GetFlagsFromString(value, flags);
 }
 
+Napi::Value canUseKeyWrapper(const Napi::CallbackInfo& info)
+{
+	Napi::Env env = info.Env();
+	if (info.Length() != 1 || !info[0].IsString())
+		return Napi::Boolean::New(env, false);
+
+	const std::string name = info[0].As<Napi::String>().Utf8Value();
+	MMKeyCode key;
+	if (name.find('\0') != std::string::npos || CheckKeyCodes(name.c_str(), &key) != 0)
+		return Napi::Boolean::New(env, false);
+
+	// Single characters use the platform's unmapped key value.
+#if defined(USE_X11)
+	return Napi::Boolean::New(env, key != NoSymbol);
+#elif defined(IS_MACOSX)
+	return Napi::Boolean::New(env, key != UINT16_MAX);
+#else
+	return Napi::Boolean::New(env, key != -1);
+#endif
+}
+
 Napi::Value keyTapWrapper(const Napi::CallbackInfo& info)
 {
 	Napi::Env env = info.Env();
@@ -1834,6 +1855,9 @@ Napi::Object InitAll(Napi::Env env, Napi::Object exports)
 
 	exports.Set(Napi::String::New(env, "setMouseDelay"),
 				Napi::Function::New(env, setMouseDelayWrapper));
+
+	exports.Set(Napi::String::New(env, "canUseKey"),
+				Napi::Function::New(env, canUseKeyWrapper));
 
 	exports.Set(Napi::String::New(env, "keyTap"),
 				Napi::Function::New(env, keyTapWrapper));

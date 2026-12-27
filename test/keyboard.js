@@ -4,6 +4,17 @@ var os = require('os');
 // TODO: Need tests for keyToggle, typeString, typeStringDelayed, and setKeyboardDelay.
 
 describe('Keyboard', () => {
+  it('Checks key availability without tapping the key.', function() {
+    expect(robot.canUseKey('a')).toBe(true);
+    expect(robot.canUseKey('enter')).toBe(true);
+    expect(robot.canUseKey('numpad_1')).toBe(os.platform() !== 'linux');
+    expect(robot.canUseKey('汉')).toBe(false);
+    expect(robot.canUseKey('unknown_key')).toBe(false);
+    expect(robot.canUseKey('enter\0junk')).toBe(false);
+    expect(robot.canUseKey('')).toBe(false);
+    expect(robot.canUseKey(null)).toBe(false);
+  });
+
   it('Tap a key.', function() {
     expect(() => robot.keyTap('a')).not.toThrow();
     expect(() => robot.keyTap('a', 'control')).not.toThrow();
